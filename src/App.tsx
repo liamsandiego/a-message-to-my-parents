@@ -1,18 +1,15 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { 
-  Heart, 
-  ChevronDown, 
-  Sparkles, 
-  ArrowUp, 
-  Settings, 
-  Camera, 
-  Check, 
-  RotateCcw, 
-  Gift, 
-  Smile,
+import {
+  Heart,
+  ChevronDown,
+  Sparkles,
+  ArrowUp,
   BookOpen
 } from "lucide-react";
+import heroImg from "../assets/photo-hero.jpg";
+import beginningImg from "../assets/photo-beginning.jpg";
+import journeyImg from "../assets/photo-journey.jpg";
 
 // Google Fonts are imported via src/index.css
 // Standard color palette matches guidelines and prompt constraints:
@@ -20,41 +17,9 @@ import {
 // - Primary text: Dark brown (#2C2416)
 // - Accent color: Soft gold (#C9A227)
 
-// Let's declare some prebuilt high-quality warm illustration/photo defaults
-const PHOTO_PRESETS = {
-  default: {
-    hero: "https://images.unsplash.com/photo-1511895426328-dc8714191300?q=80&w=1600&auto=format&fit=crop", // Family warm sunset hands together
-    beginning: "https://images.unsplash.com/photo-1542382156909-9ae37b3f56fd?q=80&w=1200&auto=format&fit=crop", // Warm childhood childhood shoes / memory
-    now: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1200&auto=format&fit=crop" // Graduation mortarboard cap warm gold tone
-  },
-  illustration: {
-    hero: "https://images.unsplash.com/photo-1506836462215-626a5ef4bb26?q=80&w=1600&auto=format&fit=crop", // Soft beach family silhouette sunset
-    beginning: "https://images.unsplash.com/photo-1481142889578-dda440999096?q=80&w=1200&auto=format&fit=crop", // Nostalgic analog camera photo
-    now: "https://images.unsplash.com/photo-1516627145497-ae6968895b74?q=80&w=1200&auto=format&fit=crop" // Gentle warm parent child laugh
-  }
-};
-
 export default function App() {
-  // Image URL state with custom LocalStorage fallback for real-time live editing
-  const [heroImage, setHeroImage] = useState(() => {
-    return localStorage.getItem("tribute_hero") || PHOTO_PRESETS.default.hero;
-  });
-  const [beginningImage, setBeginningImage] = useState(() => {
-    return localStorage.getItem("tribute_beginning") || PHOTO_PRESETS.default.beginning;
-  });
-  const [nowImage, setNowImage] = useState(() => {
-    return localStorage.getItem("tribute_now") || PHOTO_PRESETS.default.now;
-  });
-
   // UI States
   const [showBackToTop, setShowBackToTop] = useState(false);
-  const [isEditorOpen, setIsEditorOpen] = useState(false);
-  const [showSaveFeedback, setShowSaveFeedback] = useState(false);
-
-  // Input states for the custom image url replacer
-  const [tempHero, setTempHero] = useState(heroImage);
-  const [tempBeginning, setTempBeginning] = useState(beginningImage);
-  const [tempNow, setTempNow] = useState(nowImage);
 
   // Monitor scroll for 'Back to top' button
   useEffect(() => {
@@ -69,34 +34,6 @@ export default function App() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Update temp inputs when states change
-  useEffect(() => {
-    setTempHero(heroImage);
-    setTempBeginning(beginningImage);
-    setTempNow(nowImage);
-  }, [heroImage, beginningImage, nowImage]);
-
-  const handleSaveImages = (e: React.FormEvent) => {
-    e.preventDefault();
-    setHeroImage(tempHero);
-    setBeginningImage(tempBeginning);
-    setNowImage(tempNow);
-    localStorage.setItem("tribute_hero", tempHero);
-    localStorage.setItem("tribute_beginning", tempBeginning);
-    localStorage.setItem("tribute_now", tempNow);
-    
-    setShowSaveFeedback(true);
-    setTimeout(() => {
-      setShowSaveFeedback(false);
-      setIsEditorOpen(false);
-    }, 1500);
-  };
-
-  const handleResetPresets = () => {
-    setTempHero(PHOTO_PRESETS.default.hero);
-    setTempBeginning(PHOTO_PRESETS.default.beginning);
-    setTempNow(PHOTO_PRESETS.default.now);
-  };
 
   const scrollToLetter = () => {
     const element = document.getElementById("letter-section");
@@ -153,11 +90,10 @@ export default function App() {
       <section className="relative h-screen flex flex-col items-center justify-center text-center overflow-hidden">
         {/* Background photo + dark ambient bottom-heavy gradient */}
         <div className="absolute inset-0 z-0">
-          <img 
-            src={heroImage} 
-            alt="To My Supporters" 
+          <img
+            src={heroImg}
+            alt="To My Supporters"
             className="w-full h-full object-cover object-center scale-[1.03] transform filter contrast-[1.05] brightness-90 transition-all duration-700"
-            referrerPolicy="no-referrer"
           />
           {/* Subtle warm overlay to blend image nicely */}
           <div className="absolute inset-0 bg-gradient-to-b from-dark-brown/40 via-dark-brown/60 to-dark-brown/95" />
@@ -283,11 +219,10 @@ export default function App() {
               className="family-polaroid bg-white p-5 pb-8 rounded shadow-lg transform -rotate-2 hover:rotate-0 hover:-translate-y-3 hover:shadow-2xl transition-all duration-300 max-w-sm mx-auto border border-dark-brown/5 group cursor-pointer"
             >
               <div className="relative aspect-[4/3] bg-cream overflow-hidden rounded-sm mb-4">
-                <img 
-                  src={beginningImage} 
-                  alt="Childhood starting memories" 
+                <img
+                  src={beginningImg}
+                  alt="Childhood starting memories"
                   className="w-full h-full object-cover grayscale-[30%] mix-blend-multiply group-hover:grayscale-0 transition-all duration-300"
-                  referrerPolicy="no-referrer"
                 />
                 <div className="absolute inset-0 bg-gold/5 mix-blend-color-burn pointer-events-none" />
               </div>
@@ -310,11 +245,10 @@ export default function App() {
               className="family-polaroid bg-white p-5 pb-8 rounded shadow-lg transform rotate-2 hover:rotate-0 hover:-translate-y-3 hover:shadow-2xl transition-all duration-300 max-w-sm mx-auto border border-dark-brown/5 group cursor-pointer"
             >
               <div className="relative aspect-[4/3] bg-cream overflow-hidden rounded-sm mb-4">
-                <img 
-                  src={nowImage} 
-                  alt="Graduation memories" 
+                <img
+                  src={journeyImg}
+                  alt="Graduation memories"
                   className="w-full h-full object-cover group-hover:scale-105 transition-all duration-500"
-                  referrerPolicy="no-referrer"
                 />
                 <div className="absolute inset-0 bg-gold/5 mix-blend-overlay pointer-events-none" />
               </div>
@@ -362,7 +296,7 @@ export default function App() {
             Thank you for everything, Ma and Dad. 
             <br />
             <span className="text-gold-dark mt-2 block font-serif tracking-normal capitalize font-semibold text-xl md:text-2xl">
-              — Your Engineer
+              — Your Engineer, Liam
             </span>
           </p>
 
@@ -379,10 +313,7 @@ export default function App() {
         <p>© 2026 Tribute of Gratitude. Built with deep love.</p>
       </footer>
 
-
-      {/* INTERACTIVE CONTROLS: "BACK TO TOP" BUTTON & PHOTO REPLACING DRAWER */}
-      
-      {/* Floating Action Elements (Bottom Right: Back to Top, Bottom Left: Customize Photos) */}
+      {/* Back to Top Button */}
       <div className="fixed bottom-6 right-6 z-40 flex flex-col gap-3">
         <AnimatePresence>
           {showBackToTop && (
@@ -400,162 +331,6 @@ export default function App() {
           )}
         </AnimatePresence>
       </div>
-
-      <div className="fixed bottom-6 left-6 z-40">
-        <button
-          onClick={() => setIsEditorOpen(true)}
-          className="bg-white/90 hover:bg-white text-dark-brown hover:text-gold border border-gold/20 p-3 rounded-full shadow-lg transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer font-sans text-xs font-semibold backdrop-blur-sm"
-          title="Substitute Placeholder Photos"
-          id="customization-trigger-btn"
-        >
-          <Camera className="w-4 h-4 animate-float" />
-          <span className="hidden sm:inline">Change Photos</span>
-        </button>
-      </div>
-
-
-      {/* PHOTO EDITOR SLIDE DRAWER / DIALOG OVERLAY */}
-      <AnimatePresence>
-        {isEditorOpen && (
-          <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-            
-            {/* Click backdrop to close */}
-            <div className="absolute inset-0 cursor-pointer" onClick={() => setIsEditorOpen(false)} />
-
-            {/* Modal Dialog */}
-            <motion.div
-              initial={{ opacity: 0, y: 100 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 100 }}
-              className="bg-[#FAF6EE] border border-gold/20 w-full max-w-lg rounded-2xl shadow-2xl relative z-10 z-max overflow-hidden max-h-[90vh] flex flex-col"
-            >
-              {/* Header */}
-              <div className="p-6 border-b border-gold/10 flex items-center justify-between bg-[#EFEAE0]">
-                <div className="flex items-center gap-2">
-                  <Settings className="w-5 h-5 text-gold-dark animate-spin-slow" />
-                  <h3 className="font-serif text-lg font-bold text-dark-brown">
-                    Photo URL Replacer
-                  </h3>
-                </div>
-                <button
-                  onClick={() => setIsEditorOpen(false)}
-                  className="text-dark-brown/60 hover:text-dark-brown text-sm font-semibold cursor-pointer"
-                >
-                  ✕ Close
-                </button>
-              </div>
-
-              {/* Form Content */}
-              <form onSubmit={handleSaveImages} className="flex-1 overflow-y-auto p-6 space-y-5">
-                <p className="text-xs text-dark-brown/70 leading-relaxed font-sans mb-2">
-                  Paste the direct visual URLs of your actual family portraits below. Changes are saved locally on your current device.
-                </p>
-
-                {/* Preset Suggestions */}
-                <div className="bg-cream/40 p-4 rounded-xl border border-gold/10">
-                  <span className="text-[10px] uppercase tracking-wider font-semibold text-gold-dark block mb-2">Design Presets</span>
-                  <div className="flex flex-wrap gap-2">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setTempHero(PHOTO_PRESETS.default.hero);
-                        setTempBeginning(PHOTO_PRESETS.default.beginning);
-                        setTempNow(PHOTO_PRESETS.default.now);
-                      }}
-                      className="text-xs bg-white hover:bg-cream border border-gold/20 px-3 py-1.5 rounded-md font-sans text-dark-brown cursor-pointer transition-all flex items-center gap-1"
-                    >
-                      <Gift className="w-3.5 h-3.5" /> Preset A (Warm Golden)
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setTempHero(PHOTO_PRESETS.illustration.hero);
-                        setTempBeginning(PHOTO_PRESETS.illustration.beginning);
-                        setTempNow(PHOTO_PRESETS.illustration.now);
-                      }}
-                      className="text-xs bg-white hover:bg-cream border border-gold/20 px-3 py-1.5 rounded-md font-sans text-dark-brown cursor-pointer transition-all flex items-center gap-1"
-                    >
-                      <Smile className="w-3.5 h-3.5" /> Preset B (Candid Nostalgia)
-                    </button>
-                  </div>
-                </div>
-
-                {/* Input 1 */}
-                <div className="space-y-1">
-                  <label htmlFor="hero-url" className="block text-xs font-semibold text-dark-brown font-sans uppercase tracking-wider">
-                    Hero Section Background Image
-                  </label>
-                  <input
-                    id="hero-url"
-                    type="url"
-                    required
-                    value={tempHero}
-                    onChange={(e) => setTempHero(e.target.value)}
-                    className="w-full bg-white border border-gold/20 rounded-lg p-2.5 text-xs text-dark-brown focus:ring-1 focus:ring-gold focus:border-gold outline-none"
-                    placeholder="https://images.unsplash.com/... (Direct Image URL)"
-                  />
-                </div>
-
-                {/* Input 2 */}
-                <div className="space-y-1">
-                  <label htmlFor="beginning-url" className="block text-xs font-semibold text-dark-brown font-sans uppercase tracking-wider">
-                    Childhood Photo (Left Polaroid)
-                  </label>
-                  <input
-                    id="beginning-url"
-                    type="url"
-                    required
-                    value={tempBeginning}
-                    onChange={(e) => setTempBeginning(e.target.value)}
-                    className="w-full bg-white border border-gold/20 rounded-lg p-2.5 text-xs text-dark-brown focus:ring-1 focus:ring-gold focus:border-gold outline-none"
-                    placeholder="https://images.unsplash.com/... (Direct Image URL)"
-                  />
-                </div>
-
-                {/* Input 3 */}
-                <div className="space-y-1">
-                  <label htmlFor="now-url" className="block text-xs font-semibold text-dark-brown font-sans uppercase tracking-wider">
-                    Recent/Graduation Photo (Right Polaroid)
-                  </label>
-                  <input
-                    id="now-url"
-                    type="url"
-                    required
-                    value={tempNow}
-                    onChange={(e) => setTempNow(e.target.value)}
-                    className="w-full bg-white border border-gold/20 rounded-lg p-2.5 text-xs text-dark-brown focus:ring-1 focus:ring-gold focus:border-gold outline-none"
-                    placeholder="https://images.unsplash.com/... (Direct Image URL)"
-                  />
-                </div>
-
-                {/* Footer Controls inside drawer */}
-                <div className="pt-4 border-t border-gold/10 flex items-center justify-between gap-3">
-                  <button
-                    type="button"
-                    onClick={handleResetPresets}
-                    className="text-xs text-dark-brown/60 hover:text-dark-brown flex items-center gap-1 cursor-pointer transition-colors"
-                  >
-                    <RotateCcw className="w-3.5 h-3.5" /> Reset Default Placeholders
-                  </button>
-
-                  <button
-                    type="submit"
-                    className="bg-gold hover:bg-gold-dark text-white font-sans text-xs font-bold px-4 py-2.5 rounded-lg shadow-md transition-colors flex items-center gap-1.5 cursor-pointer"
-                  >
-                    {showSaveFeedback ? (
-                      <>
-                        <Check className="w-4 h-4 text-white" /> Saved!
-                      </>
-                    ) : (
-                      "Apply Changes"
-                    )}
-                  </button>
-                </div>
-              </form>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
 
     </div>
   );
