@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-handwritten: "Caveat", cursive;
+  
+  --color-cream: #F5F0E8;
+  --color-warm-accent: #EFEAE0;
+  --color-dark-brown: #2C2416;
+  --color-gold: #C9A227;
+  --color-gold-light: #F1D46E;
+  --color-gold-dark: #9F7E1E;
+}
+
+:root {
+  scroll-behavior: smooth;
+  background-color: #F5F0E8;
+  color: #2C2416;
+}
+
+/* Paper grain overlay using a subtle SVG data URI for real paper feel */
+.paper-grain {
+  background-color: #F5F0E8;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+/* Pulsing and float animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes pulse-gold {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 2px rgba(201, 162, 39, 0.4)); }
+  50% { transform: scale(1.15); filter: drop-shadow(0 0 8px rgba(201, 162, 39, 0.8)); }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.8) rotate(0deg); }
+  50% { opacity: 0.95; transform: scale(1.2) rotate(15deg); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-pulse-gold {
+  animation: pulse-gold 2s ease-in-out infinite;
+}
+
+.animate-sparkle {
+  animation: sparkle 3s ease-in-out infinite;
+}
+
+/* Custom scrollbar styled with vintage look */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #F5F0E8;
+}
+::-webkit-scrollbar-thumb {
+  background: #D8CEBC;
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C9A227;
+}
